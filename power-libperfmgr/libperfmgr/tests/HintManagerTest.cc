@@ -989,6 +989,38 @@ TEST_F(HintManagerTest, ParseAdpfConfigsWithBrokenHBoostConfig) {
     EXPECT_EQ(0u, adpfs.size());
 }
 
+// Test parsing adpf configs with partially missing power efficiency config
+TEST_F(HintManagerTest, ParseAdpfConfigsWithBrokenPowerEfficiencyConfig) {
+    const std::string target = "\"UclampMin_Low\": 0,";
+
+    std::string base_only = std::string(kJSON_ADPF);
+    size_t pos = base_only.find(target);
+    ASSERT_NE(std::string::npos, pos);
+    base_only.replace(pos, target.length(),
+                      target + "\n            \"UclampMax_EfficientBase\": 500,");
+    EXPECT_EQ(0u, HintManager::ParseAdpfConfigs(base_only).size());
+
+    std::string offset_only = std::string(kJSON_ADPF);
+    pos = offset_only.find(target);
+    ASSERT_NE(std::string::npos, pos);
+    offset_only.replace(pos, target.length(),
+                        target + "\n            \"UclampMax_EfficientOffset\": 100,");
+    EXPECT_EQ(0u, HintManager::ParseAdpfConfigs(offset_only).size());
+
+    std::string complete = std::string(kJSON_ADPF);
+    pos = complete.find(target);
+    ASSERT_NE(std::string::npos, pos);
+    complete.replace(pos, target.length(),
+                     target + "\n            \"UclampMax_EfficientBase\": 500,"
+                              "\n            \"UclampMax_EfficientOffset\": 100,");
+    std::vector<std::shared_ptr<AdpfConfig>> adpfs = HintManager::ParseAdpfConfigs(complete);
+    ASSERT_FALSE(adpfs.empty());
+    ASSERT_TRUE(adpfs[0]->mUclampMaxEfficientBase.has_value());
+    ASSERT_TRUE(adpfs[0]->mUclampMaxEfficientOffset.has_value());
+    EXPECT_EQ(500, adpfs[0]->mUclampMaxEfficientBase.value());
+    EXPECT_EQ(100, adpfs[0]->mUclampMaxEfficientOffset.value());
+}
+
 // Test parsing adpf configs with partially missing heuristic rampup config
 TEST_F(HintManagerTest, ParseAdpfConfigsWithBrokenRampupBoostConfig) {
     std::string json_doc = std::string(kJSON_ADPF);

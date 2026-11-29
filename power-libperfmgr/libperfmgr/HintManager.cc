@@ -1029,7 +1029,7 @@ std::vector<std::shared_ptr<AdpfConfig>> HintManager::ParseAdpfConfigs(
             }
         }
 
-        if (uclampMaxEfficientBase.has_value() != uclampMaxEfficientBase.has_value()) {
+        if (uclampMaxEfficientBase.has_value() != uclampMaxEfficientOffset.has_value()) {
             LOG(ERROR) << "Part of the power efficiency configuration is missing!";
             adpfs_parsed.clear();
             return adpfs_parsed;
