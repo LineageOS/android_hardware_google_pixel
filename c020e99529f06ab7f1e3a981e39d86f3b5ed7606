@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0b7b095_19d7ebc7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 38848
+      },
+      "writtenOn": "2026-11-29T15:51:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3e0c8cf_9f0a333d",
+      "revId": "c020e99529f06ab7f1e3a981e39d86f3b5ed7606",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
