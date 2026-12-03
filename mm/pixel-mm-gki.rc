@@ -35,9 +35,9 @@ on property:sys.boot_completed=1
     chmod 0660 /sys/kernel/vendor_mm/gcma_heap/trusty:faceauth_rawimage_heap/max_usage_kb
 
 on property:sys.boot_completed=1
-    # Set deferred_free_list thread priority to match kswapd
-    # kswapd has default prio, so set nice to 0
-    write /sys/kernel/vendor_mm/deferred_free_thread_nice 0
+    # Set deferred_free_list thread priority to be lower than kswapd
+    # kswapd has default prio; set deferred_free thread nice to be lower
+    write /sys/kernel/vendor_mm/deferred_free_thread_nice -10
 
 on property:ro.debuggable=1 && property:sys.boot_completed=1
     # Only enable pixel mm trace point in debug builds.
